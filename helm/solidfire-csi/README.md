@@ -52,6 +52,8 @@ If you will use snapshots, also run `scripts/install-external-snapshotter.sh` or
 
 The chart creates a ServiceAccount `solidfire-csi-controller` and binds it to a ClusterRole with necessary permissions for provisioner, attacher, resizer, and snapshotter sidecars.
 
+The resizer enables VolumeAttributesClass support when the Kubernetes v1 API is available. Unlike the previous resizer version, it can process volume modifications for PVCs using a VolumeAttributesClass.
+
 ## Node Setup
 
 The DaemonSet automatically deploys the node plugin to all nodes. Make sure the nodes have `iscsiadm` installed and the iSCSI services running.

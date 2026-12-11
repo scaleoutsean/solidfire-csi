@@ -56,7 +56,7 @@ You may remove the custom values file - or at least the password value - if you 
 
 #### Build and deploy from source
 
-Use Go 1.26 (see `./go.mod`).
+Use Go 1.27 (see `./go.mod`).
 
 ```bash
 go mod tidy
@@ -480,7 +480,7 @@ You may also inspect if the volume on SolidFire. This curl comand lists all acti
 
 ```sh
 PASS="admin" # example
-MVIP="192.168.1.34" # example
+MVIP="192.168.1.30" # example
 curl -s -k -H "Content-Type: application/json" \
   -d '{"id":1, "jsonrpc":"2.0", "method": "ListActiveVolumes"' \
   https://admin:${PASS}$@${MVIP}/json-rpc/12.5/ | jq '.result'
