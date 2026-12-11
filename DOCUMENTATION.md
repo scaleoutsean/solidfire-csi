@@ -416,7 +416,7 @@ If you can access the NetApp Support site, you may download a demo VM ("Element 
 
 SolidFire CSI is stateless. Unless you have k0s or some other Kubernetes distribution with non-standard paths, you can deploy immediately. 
 
-It is suggested to deploy with Helm 4, (see `./helm/solidfire-csi/README.md`) but you can do it manually as well using the steps below:
+It is recommended to deploy with Helm 4, (see [Helm README](./helm/solidfire-csi/README.md)), but you can do it manually as well using the steps below:
 - Read the Helm chart README to generate manifest files
 - Deploy individual manifest files below
 

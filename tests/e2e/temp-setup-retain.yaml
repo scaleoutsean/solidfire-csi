@@ -17,7 +17,7 @@ spec:
   resources:
     requests:
       storage: 1Gi
-  storageClassName: solidfire-bronze
+  storageClassName: bronze
 ---
 apiVersion: snapshot.storage.k8s.io/v1
 kind: VolumeSnapshot

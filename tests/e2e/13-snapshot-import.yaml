@@ -25,7 +25,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: restored-from-import
 spec:
-  storageClassName: solidfire-bronze
+  storageClassName: bronze
   dataSource:
     name: imported-snapshot
     kind: VolumeSnapshot

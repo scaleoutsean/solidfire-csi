@@ -1,4 +1,7 @@
-Thank you for installing the SolidFire CSI Driver {{ .Chart.Version }}!
+Thank you for installing the SolidFire CSI Driver!
+
+Chart app version: {{ .Chart.AppVersion }}
+Chart version: {{ .Chart.Version }}
 
 The driver is being deployed to the {{ .Release.Namespace }} namespace.
 

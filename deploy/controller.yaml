@@ -6,7 +6,7 @@ metadata:
   name: solidfire-csi-controller
   namespace: solidfire-csi
   labels:
-    helm.sh/chart: solidfire-csi-1.0.2
+    helm.sh/chart: solidfire-csi-1.0.3
     app.kubernetes.io/name: solidfire-csi
     app.kubernetes.io/instance: solidfire-csi
     app.kubernetes.io/version: "1.0.8"

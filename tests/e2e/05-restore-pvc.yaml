@@ -5,7 +5,7 @@ metadata:
 spec:
   accessModes:
     - ReadWriteOnce
-  storageClassName: solidfire-bronze
+  storageClassName: bronze
   dataSource:
     name: test-snapshot
     kind: VolumeSnapshot
