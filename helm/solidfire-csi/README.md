@@ -4,7 +4,7 @@ This Helm chart installs the SolidFire CSI Driver on a Kubernetes cluster.
 
 ## Prerequisites
 
-- Kubernetes 1.34+
+- Kubernetes 1.35+
 - Helm 3 or 4
 - SolidFire (Element OS) Storage Cluster v12
 
@@ -14,7 +14,7 @@ This Helm chart installs the SolidFire CSI Driver on a Kubernetes cluster.
 
 ```yaml
 solidfire:
-  endpoint: "192.168.1.34"
+  endpoint: "192.168.1.30"
   username: "admin"
   password: "your-strong-password" # demo password
   defaultTenant: "k0s"
@@ -23,7 +23,7 @@ storageClass:
   create: true
   isDefault: true
   parameters:
-    storage_qos_policy_id: "56"   # QoSPId is optional, but if you set it, make sure it exists
+    storage_qos_policy_id: "1"   # QoSPId is optional, but if you set it, make sure it exists
 ```
 
 2. Install the chart:

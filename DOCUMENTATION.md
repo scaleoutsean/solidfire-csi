@@ -424,7 +424,7 @@ It is suggested to deploy with Helm 4, (see `./helm/solidfire-csi/README.md`) bu
 # create namespace "solidfire-csi"
 kubectl apply -f deploy/namespace.yaml
 # deploy RBAC
-kubectl apply -f rbac.yaml
+kubectl apply -f deploy/rbac.yaml
 # deploy CSI Controller
 kubectl apply -f deploy/controller.yaml
 # deploy CSI Node
