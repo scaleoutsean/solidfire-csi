@@ -209,6 +209,7 @@ type ControllerServer struct {
 	// Key: "endpoint|tenant", Value: *backendEntry
 	backendRegistry sync.Map
 	kubeClient      kubernetes.Interface
+	k8sClusterID    string
 	// Configurable timeouts for waiting on volumes to become ready.
 	// `VolumeReadyTimeout` is the main timeout used when waiting for a
 	// source volume to reach the "active" state. `VolumeReadyRetryTimeout`
@@ -704,6 +705,9 @@ func (cs *ControllerServer) CreateVolume(ctx context.Context, req *csi.CreateVol
 	}
 	if pvcNamespace := params["csi.storage.k8s.io/pvc/namespace"]; pvcNamespace != "" {
 		attributes["pvc_namespace"] = pvcNamespace
+	}
+	if cs.k8sClusterID != "" {
+		attributes["k8s_cluster_id"] = cs.k8sClusterID
 	}
 
 	// determine sector size (default to 4096/false unless 512 is requested)

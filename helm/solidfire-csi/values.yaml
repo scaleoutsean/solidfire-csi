@@ -17,6 +17,7 @@ solidfire:
 
 driver:
   logLevel: "info" # debug, info
+  k8sClusterID: "" # Optional user-defined identifier, at most 16 UTF-8 bytes
   volumeReadyTimeout: "120s"
   volumeRetryTimeout: "15s"
   

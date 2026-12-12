@@ -95,6 +95,8 @@ spec:
           env:
             - name: CSI_ENDPOINT
               value: unix:///var/lib/csi/sockets/pluginproxy/csi.sock
+            - name: SFCSI_K8S_CLUSTER_ID
+              value: {{ .Values.driver.k8sClusterID | quote }}
             - name: NODE_ID
               valueFrom:
                 fieldRef:

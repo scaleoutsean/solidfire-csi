@@ -52,6 +52,15 @@ helm upgrade --install solidfire-csi ./helm/solidfire-csi -f my-values.yaml -n s
 
 You may remove the custom values file - or at least the password value - if you don't plan to reuse it.
 
+Set `driver.k8sClusterID` to an optional, user-defined identifier (up to 16
+UTF-8 bytes) to add a `k8s_cluster_id` attribute to newly created SolidFire
+volumes, including clones and snapshot restores. This consumes one volume
+attribute slot. Use a distinct, stable value for each Kubernetes cluster sharing
+storage and the same value for all controller replicas. Empty disables it;
+invalid or overlong values prevent controller startup. Existing volumes and
+idempotently returned volumes are not updated. For static deployments, set
+`SFCSI_K8S_CLUSTER_ID` on the controller driver container.
+
 ### Using manifest files from source (optional)
 
 #### Build and deploy from source

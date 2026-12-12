@@ -46,7 +46,19 @@ If you will use snapshots, also run `scripts/install-external-snapshotter.sh` or
 | `solidfire.defaultTenant` | Default Tenant for volume creation | `k0s` |
 | `controller.replicas` | Number of controller replicas | `2` |
 | `driver.logLevel` | Driver log level | `info` |
+| `driver.k8sClusterID` | Optional user-defined Kubernetes cluster identifier (up to 16 UTF-8 bytes) | `""` |
 | `driver.disableMetrics` | Disable Prometheus metrics endpoint | `true` |
+
+Set `driver.k8sClusterID` to a distinct value for each Kubernetes cluster sharing
+SolidFire storage. The controller adds it as the `k8s_cluster_id` volume
+attribute on newly provisioned volumes, including clones and snapshot restores.
+It uses one attribute slot. An empty value omits the attribute; invalid or
+overlong values prevent the controller from starting. Changes do not update
+existing volumes or idempotently returned volumes. Choose a stable identifier and
+use the same value on all controller replicas.
+
+For static manifests, set `SFCSI_K8S_CLUSTER_ID` on the controller driver
+container instead. The identifier is user-defined, not discovered from Kubernetes.
 
 ## RBAC
 

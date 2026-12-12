@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"os"
 	"time"
+	"unicode/utf8"
 
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 
@@ -47,6 +48,12 @@ func NewDriver(nodeID string, endpoint string, volumeReadyTimeout, volumeReadyRe
 }
 
 func (d *Driver) Run(endpoint string) error {
+	clusterID := os.Getenv("SFCSI_K8S_CLUSTER_ID")
+	if !utf8.ValidString(clusterID) || len(clusterID) > 16 {
+		return fmt.Errorf("SFCSI_K8S_CLUSTER_ID must be valid UTF-8 and at most 16 bytes")
+	}
+	d.Controller.k8sClusterID = clusterID
+
 	proto, addr, err := parseEndpoint(endpoint)
 	if err != nil {
 		return err
