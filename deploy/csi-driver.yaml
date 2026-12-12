@@ -8,7 +8,7 @@ metadata:
     helm.sh/chart: solidfire-csi-1.0.3
     app.kubernetes.io/name: solidfire-csi
     app.kubernetes.io/instance: solidfire-csi
-    app.kubernetes.io/version: "1.0.8"
+    app.kubernetes.io/version: "1.0.9"
     app.kubernetes.io/managed-by: Helm
   annotations:
     meta.helm.sh/release-name: solidfire-csi
